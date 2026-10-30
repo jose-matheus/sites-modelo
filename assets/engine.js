@@ -74,12 +74,21 @@
   /* theme */
   var th = V.theme, rs = document.documentElement.style;
   Object.keys(th).forEach(function (k) { rs.setProperty("--" + k, th[k]); });
-  rs.setProperty("--fd", "'" + V.fonts[0] + "'");
-  rs.setProperty("--fb", "'" + V.fonts[1] + "'");
+  /* per-client font override (?f=) — heavier, "fuller" lettering */
+  var FP = {
+    poppins: { fonts: ["Poppins", "Poppins"], dw: "800", bw: "500", dl: "-.02em" },
+    montserrat: { fonts: ["Montserrat", "Montserrat"], dw: "800", bw: "500", dl: "-.02em" },
+    rubik: { fonts: ["Rubik", "Rubik"], dw: "800", bw: "500", dl: "-.01em" }
+  };
+  var fp = FP[q.get("f")];
+  var fonts = fp ? fp.fonts : V.fonts;
+  if (fp) { rs.setProperty("--dw", fp.dw); rs.setProperty("--bw", fp.bw); rs.setProperty("--dl", fp.dl); }
+  rs.setProperty("--fd", "'" + fonts[0] + "'");
+  rs.setProperty("--fb", "'" + fonts[1] + "'");
   var fl = document.createElement("link");
   fl.rel = "stylesheet";
-  fl.href = "https://fonts.googleapis.com/css2?" + V.fonts.filter(function (f, i, a) { return a.indexOf(f) === i; }).map(function (f) {
-    return "family=" + f.replace(/ /g, "+") + (V.fontAxes && V.fontAxes[f] ? ":" + V.fontAxes[f] : ":wght@400;500;600;700;800");
+  fl.href = "https://fonts.googleapis.com/css2?" + fonts.filter(function (f, i, a) { return a.indexOf(f) === i; }).map(function (f) {
+    return "family=" + f.replace(/ /g, "+") + (fp ? ":wght@400;500;600;700;800;900" : V.fontAxes && V.fontAxes[f] ? ":" + V.fontAxes[f] : ":wght@400;500;600;700;800");
   }).join("&") + "&display=swap";
   document.head.appendChild(fl);
 
