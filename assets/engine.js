@@ -104,12 +104,16 @@
   var sc = document.createElement("script"); sc.type = "application/ld+json"; sc.textContent = JSON.stringify(ld); document.head.appendChild(sc);
 
   /* sections */
+  var lk = q.get("l");
+  var logoSrc = lk && /^[a-z0-9-]{1,40}$/.test(lk) ? "/logos/" + lk + ".jpg" : null;
+  function mark() { return logoSrc ? '<img class="lgi" src="' + logoSrc + '" alt="Logo ' + esc(nome) + '" width="52" height="52">' : '<span class="mk">' + ic(N.logo) + "</span>"; }
+  if (logoSrc) { var fav = document.createElement("link"); fav.rel = "icon"; fav.href = logoSrc; document.head.appendChild(fav); }
   var S = {};
   var rib = preview ? '<div class="ribbon">Prévia gratuita do novo site da <b>' + esc(nome) + "</b>, feita sob medida para vocês</div>" : "";
   var navItems = [["servicos", "Serviços"], ["sobre", "Diferenciais"], ["trabalhos", "Trabalhos"], ["contato", "Contato"]];
   S.header = function () {
     var over = V.hero.layout !== "split";
-    return '<header class="hdr' + (over ? " over" : " light-top") + '" id="hdr">' + rib + '<div class="wrap"><a class="logo" href="#topo"><span class="mk">' + ic(N.logo) + '</span><span class="nm">' + esc(nome) + "</span></a>" +
+    return '<header class="hdr' + (over ? " over" : " light-top") + '" id="hdr">' + rib + '<div class="wrap"><a class="logo" href="#topo">' + mark() + '<span class="nm">' + esc(nome) + "</span></a>" +
       '<nav class="nav">' + navItems.map(function (n) { return '<a href="#' + n[0] + '">' + n[1] + "</a>"; }).join("") + "</nav>" +
       '<div class="acts">' + (V.callFirst ? bTel(null, "btn-ac btn-sm") : "") + bWa("WhatsApp", "btn-sm") + "</div></div></header>";
   };
@@ -197,7 +201,7 @@
   };
   S.footer = function () {
     var sv = (V.services || N.services).slice(0, 5);
-    return '<footer class="ft"><div class="wrap"><div class="top"><div><a class="logo" href="#topo"><span class="mk">' + ic(N.logo) + '</span><span class="nm">' + esc(nome) + "</span></a><p>" + esc(N.title) + esc(em) + '.</p><div class="soc"><a href="#" aria-label="Instagram">' + ic("insta") + '</a><a href="#" aria-label="Facebook">' + ic("fb") + '</a><a href="' + waHref + '" aria-label="WhatsApp">' + ic("wa") + "</a></div></div>" +
+    return '<footer class="ft"><div class="wrap"><div class="top"><div><a class="logo" href="#topo">' + mark() + '<span class="nm">' + esc(nome) + "</span></a><p>" + esc(N.title) + esc(em) + '.</p><div class="soc"><a href="#" aria-label="Instagram">' + ic("insta") + '</a><a href="#" aria-label="Facebook">' + ic("fb") + '</a><a href="' + waHref + '" aria-label="WhatsApp">' + ic("wa") + "</a></div></div>" +
       "<div><h4>Serviços</h4><ul>" + sv.map(function (s) { return '<li><a href="#servicos">' + esc(s.t) + "</a></li>"; }).join("") + "</ul></div>" +
       "<div><h4>Atendimento</h4><ul><li>" + esc(V.hours || N.hours) + '</li><li><a href="' + telHref + '">' + esc(telTxt) + "</a></li><li>" + (end ? esc(end) : esc(cidade || "")) + "</li></ul></div></div>" +
       '<div class="bot"><span>© ' + new Date().getFullYear() + " " + esc(nome) + ". Todos os direitos reservados.</span><span>" + esc(N.title) + esc(em) + "</span></div></div></footer>";

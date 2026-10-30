@@ -264,3 +264,6 @@ section.s{padding:110px 0;position:relative}
 }
 .ct .info .area span{background:transparent;color:inherit;border-color:color-mix(in srgb,currentColor 28%,transparent)}
 section[id]{scroll-margin-top:84px}
+.logo .lgi{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.ft .logo .lgi{width:64px;height:64px}
+@media (max-width:640px){.logo .lgi{width:44px;height:44px}}
