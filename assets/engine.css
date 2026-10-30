@@ -262,3 +262,5 @@ section.s{padding:110px 0;position:relative}
  .hero h1{font-size:clamp(36px,10.5vw,48px)}
  .proof .it b{font-size:22px}
 }
+.ct .info .area span{background:transparent;color:inherit;border-color:color-mix(in srgb,currentColor 28%,transparent)}
+section[id]{scroll-margin-top:84px}
