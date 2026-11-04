@@ -204,7 +204,7 @@
     return '<footer class="ft"><div class="wrap"><div class="top"><div><a class="logo" href="#topo">' + mark() + '<span class="nm">' + esc(nome) + "</span></a><p>" + esc(N.title) + esc(em) + '.</p><div class="soc"><a href="#" aria-label="Instagram">' + ic("insta") + '</a><a href="#" aria-label="Facebook">' + ic("fb") + '</a><a href="' + waHref + '" aria-label="WhatsApp">' + ic("wa") + "</a></div></div>" +
       "<div><h4>Serviços</h4><ul>" + sv.map(function (s) { return '<li><a href="#servicos">' + esc(s.t) + "</a></li>"; }).join("") + "</ul></div>" +
       "<div><h4>Atendimento</h4><ul><li>" + esc(V.hours || N.hours) + '</li><li><a href="' + telHref + '">' + esc(telTxt) + "</a></li><li>" + (end ? esc(end) : esc(cidade || "")) + "</li></ul></div></div>" +
-      '<div class="bot"><span>© ' + new Date().getFullYear() + " " + esc(nome) + ". Todos os direitos reservados.</span><span>" + esc(N.title) + esc(em) + "</span></div></div></footer>";
+      '<div class="bot"><span>© ' + new Date().getFullYear() + " " + esc(nome) + ". Todos os direitos reservados.</span>" + (q.get("z") === "0" ? "<span>" + esc(N.title) + esc(em) + "</span>" : '<a class="zcred" href="https://zunmo.com.br/" target="_blank" rel="noopener" title="Zunmo: criação de sites para pequenos negócios">Site feito por <b>Zunmo</b> · criação de sites</a>') + "</div></div></footer>";
   };
 
   var html = S.header() + "<main>";
