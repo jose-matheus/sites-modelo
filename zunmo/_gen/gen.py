@@ -155,28 +155,36 @@ def form(cidade=None):
 </form>'''
 
 PLANOS = f'''<div class="planos">
-<div class="plano"><h3>Profissional</h3><p style="color:#AEB7C9;font-size:15px">Para quem quer sair do zero e começar a receber contatos pelo Google.</p>
-<div class="pr"><small>R$</small>300</div><div class="pg">pagamento único</div>
+<div class="plano"><h3>Essencial</h3><p class="pd">Para sair do zero e ter seu negócio no Google.</p>
+<div class="pr"><small>R$</small>250</div><div class="pg">pagamento único</div>
 <ul>
 <li>{ic("check")}Site de uma página, feito para o celular</li>
 <li>{ic("check")}Botões de WhatsApp e ligação</li>
 <li>{ic("check")}Seus serviços, endereço e mapa</li>
-<li>{ic("check")}Nota e avaliações do Google em destaque</li>
 <li>{ic("check")}Publicado em até 7 dias após receber suas informações</li>
-<li>{ic("check")}4 meses de ajustes grátis</li>
+<li>{ic("check")}1 mês de ajustes grátis</li>
 </ul><a class="btn btn-o" href="#previa">Começar pela prévia grátis</a></div>
-<div class="plano top"><span class="sel">Mais completo</span><h3>Completo</h3><p style="color:#AEB7C9;font-size:15px">Para quem quer aparecer melhor no Google e mostrar o trabalho com fotos.</p>
+<div class="plano top"><span class="sel">Mais escolhido</span><h3>Profissional</h3><p class="pd">Para passar confiança e transformar visita em conversa.</p>
+<div class="pr"><small>R$</small>300</div><div class="pg">pagamento único</div>
+<ul>
+<li>{ic("check")}Tudo do Essencial</li>
+<li>{ic("check")}Nota e avaliações do Google em destaque</li>
+<li>{ic("check")}Seções sobre o negócio e diferenciais</li>
+<li>{ic("check")}Até 6 fotos do seu trabalho</li>
+<li>{ic("check")}4 meses de ajustes grátis</li>
+</ul><a class="btn btn-p" href="#previa">Quero a prévia grátis</a></div>
+<div class="plano"><h3>Completo</h3><p class="pd">Para aparecer melhor no Google e mostrar todo o trabalho.</p>
 <div class="pr"><small>R$</small>450</div><div class="pg">pagamento único</div>
 <ul>
 <li>{ic("check")}Tudo do Profissional</li>
-<li>{ic("check")}Galeria de fotos e antes e depois</li>
-<li>{ic("check")}Seções extras: sobre, diferenciais e perguntas frequentes</li>
+<li>{ic("check")}Galeria completa e antes e depois</li>
+<li>{ic("check")}Perguntas frequentes no site</li>
 <li>{ic("check")}Preparação para o Google: título, descrição e dados estruturados</li>
-<li>{ic("check")}Ajuda para configurar domínio próprio e Perfil da Empresa no Google</li>
-<li>{ic("check")}4 meses de ajustes grátis</li>
-</ul><a class="btn btn-p" href="#previa">Quero a prévia grátis</a></div>
+<li>{ic("check")}Ajuda com domínio próprio e Perfil da Empresa no Google</li>
+<li>{ic("check")}Prioridade na entrega e 4 meses de ajustes grátis</li>
+</ul><a class="btn btn-o" href="#previa">Começar pela prévia grátis</a></div>
 </div>
-<p class="obs">Troca de telefone e inclusão de fotos são grátis para sempre, nos dois planos. Domínio próprio (.com.br) é opcional e custa cerca de R$ 40 por ano, pago direto no registro.br.</p>'''
+<p class="obs">Troca de telefone e inclusão de fotos são grátis para sempre, em todos os planos. Domínio próprio (.com.br) é opcional e custa cerca de R$ 40 por ano, pago direto no registro.br.</p>'''
 
 EXEMPLOS = [
  ("lava-jato",1,"Brilho Lava Jato","Fortaleza","Lava jato","Visual premium, com antes e depois"),
@@ -202,7 +210,7 @@ INCLUI = [
  ("pin","Mapa e endereço","Cliente chega sem se perder"),
  ("star","Suas avaliações","A nota do Google trabalhando por você"),
  ("img","Fotos do seu trabalho","Galeria e antes e depois"),
- ("wrench","Ajustes inclusos","4 meses grátis depois de publicar"),
+ ("wrench","Ajustes inclusos","Grátis no início, sem surpresa depois"),
 ]
 def inclui():
     return '<div class="inc">' + "".join(f'<div>{ic(i)}<p><b>{e(t)}</b><span>{e(d)}</span></p></div>' for i,t,d in INCLUI) + '</div>'
@@ -213,9 +221,9 @@ FAQ = [
  ("Meu site vai aparecer no Google?","O site é entregue pronto para o Google: rápido, adaptado ao celular, com título, descrição e dados estruturados. A posição na busca depende também da concorrência e do tempo, então ninguém sério pode garantir primeiro lugar. No plano Completo também ajudamos a configurar o Perfil da Empresa no Google, que é o que aparece no mapa."),
  ("Vocês atendem a minha cidade?","Sim. O atendimento é todo online, pelo WhatsApp, e atendemos negócios de todas as capitais e também do interior."),
  ("Preciso ter domínio próprio?","Não é obrigatório. O site funciona em um endereço nosso. Se quiser um endereço próprio, como seunegocio.com.br, ele custa cerca de R$ 40 por ano no registro.br e ajudamos a configurar."),
- ("Tem mensalidade?","Não. O valor é pago uma vez. Os 4 primeiros meses de ajustes são grátis, e trocar telefone ou incluir fotos continua grátis depois disso."),
+ ("Tem mensalidade?","Não. O valor é pago uma vez. Os ajustes são grátis no começo (1 mês no Essencial, 4 meses nos outros planos), e trocar telefone ou incluir fotos continua grátis depois disso."),
  ("Como funciona o pagamento?","Combinamos pelo WhatsApp depois que você aprova a prévia. Aceitamos Pix."),
- ("E se eu quiser mudar alguma coisa depois?","Nos 4 primeiros meses, os ajustes são grátis. Troca de telefone e novas fotos são grátis para sempre. Mudanças maiores combinamos antes, sem surpresa."),
+ ("E se eu quiser mudar alguma coisa depois?","No período de ajustes do seu plano (1 mês no Essencial, 4 meses nos outros), os ajustes são grátis. Troca de telefone e novas fotos são grátis para sempre. Mudanças maiores combinamos antes, sem surpresa."),
 ]
 def faq(items):
     return '<div class="faq">' + "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in items) + '</div>'
@@ -225,8 +233,8 @@ def faq_ld(items):
 ORG = {"@context":"https://schema.org","@type":"ProfessionalService","@id":SITE+"/#empresa","name":"Zunmo",
  "description":"Criação de sites e landing pages para pequenos negócios, com botão de WhatsApp e prontos para o Google.",
  "url":SITE+"/","logo":SITE+"/assets/icon-512.png","image":SITE+"/assets/og.png","telephone":"+"+WA,
- "priceRange":"R$ 300 – R$ 450","areaServed":[{"@type":"City","name":c[1]} for c in CAP]+[{"@type":"Country","name":"Brasil"}],
- "makesOffer":[{"@type":"Offer","name":"Site Profissional","price":"300","priceCurrency":"BRL"},{"@type":"Offer","name":"Site Completo","price":"450","priceCurrency":"BRL"}]}
+ "priceRange":"R$ 250 – R$ 450","areaServed":[{"@type":"City","name":c[1]} for c in CAP]+[{"@type":"Country","name":"Brasil"}],
+ "makesOffer":[{"@type":"Offer","name":"Site Essencial","price":"250","priceCurrency":"BRL"},{"@type":"Offer","name":"Site Profissional","price":"300","priceCurrency":"BRL"},{"@type":"Offer","name":"Site Completo","price":"450","priceCurrency":"BRL"}]}
 
 def hero_mock():
     return f'''<div class="mock" aria-hidden="true">
@@ -251,8 +259,8 @@ def cidades_links():
 
 # ---------- home ----------
 def home():
-    title = "Zunmo | Criação de sites para pequenos negócios a partir de R$ 300"
-    desc = "Site profissional com botão de WhatsApp e pronto para o Google, a partir de R$ 300. Veja uma prévia grátis antes de pagar. Atendemos todas as capitais do Brasil."
+    title = "Zunmo | Criação de sites para pequenos negócios a partir de R$ 250"
+    desc = "Site profissional com botão de WhatsApp e pronto para o Google, a partir de R$ 250. Veja uma prévia grátis antes de pagar. Atendemos todas as capitais do Brasil."
     s = head(title, desc, "/", [ORG, faq_ld(FAQ), {"@context":"https://schema.org","@type":"WebSite","name":"Zunmo","url":SITE+"/","inLanguage":"pt-BR"}])
     s += header()
     s += f'''<main>
@@ -260,9 +268,9 @@ def home():
 <div>
 <span class="tag"><i></i>Prévia grátis em até 24h</span>
 <h1>Seu negócio no Google, com clientes chegando <span class="grad">pelo WhatsApp.</span></h1>
-<p class="lead">A Zunmo cria sites simples e rápidos para pequenos negócios. Você vê a prévia do seu site de graça e só paga se gostar, a partir de <b style="color:#fff">R$ 300</b>, sem mensalidade.</p>
+<p class="lead">A Zunmo cria sites simples e rápidos para pequenos negócios. Você vê a prévia do seu site de graça e só paga se gostar, a partir de <b style="color:#fff">R$ 250</b>, sem mensalidade.</p>
 <div class="ctas"><a class="btn btn-p" href="#previa">Quero minha prévia grátis {ic("arrow")}</a><a class="btn btn-o" href="#" data-wa>{ic("wa")} Falar no WhatsApp</a></div>
-<div class="mini"><span>{ic("check")}Sem mensalidade</span><span>{ic("check")}Todas as capitais</span><span>{ic("check")}4 meses de ajustes grátis</span></div>
+<div class="mini"><span>{ic("check")}Sem mensalidade</span><span>{ic("check")}Todas as capitais</span><span>{ic("check")}Prévia grátis</span></div>
 </div>
 {hero_mock()}
 </div></section>
@@ -322,7 +330,7 @@ def home():
 <section class="sec dark" id="previa"><div class="c form-w">
 <div><p class="kick">Prévia grátis</p><h2>Veja como seu site vai ficar, sem pagar nada.</h2>
 <p class="sub" style="margin-bottom:24px">Preencha e a gente te chama no WhatsApp com a prévia pronta.</p>
-<ul><li>{ic("check")}Prévia em até 24 horas úteis</li><li>{ic("check")}Sem compromisso: só paga se gostar</li><li>{ic("check")}A partir de R$ 300, sem mensalidade</li><li>{ic("check")}Prefere conversar? <a href="#" data-wa style="color:#fff;font-weight:600">Chame no WhatsApp</a></li></ul></div>
+<ul><li>{ic("check")}Prévia em até 24 horas úteis</li><li>{ic("check")}Sem compromisso: só paga se gostar</li><li>{ic("check")}A partir de R$ 250, sem mensalidade</li><li>{ic("check")}Prefere conversar? <a href="#" data-wa style="color:#fff;font-weight:600">Chame no WhatsApp</a></li></ul></div>
 {form()}
 </div></section>
 </main>'''
@@ -333,17 +341,17 @@ def home():
 def cidade(c, i):
     slug, nome, uf, estado, reg, bairros = c
     ns = [NICHOS[(i + k) % len(NICHOS)] for k in (0, 3, 6)]
-    title = f"Criação de site em {nome} ({uf}) a partir de R$ 300 | Zunmo"
+    title = f"Criação de site em {nome} ({uf}) a partir de R$ 250 | Zunmo"
     desc = f"Site profissional para negócios de {nome}, com botão de WhatsApp, mapa e avaliações do Google. Prévia grátis em até 24h e sem mensalidade. Atendimento online."
     faq_c = [
       (f"Vocês atendem negócios de {nome}?", f"Sim. Atendemos negócios de {nome} e de todo o estado d{'o' if estado in ('Acre','Amapá','Amazonas','Ceará','Distrito Federal','Espírito Santo','Maranhão','Mato Grosso','Mato Grosso do Sul','Pará','Paraná','Piauí','Rio de Janeiro','Rio Grande do Norte','Rio Grande do Sul','Tocantins') else 'e' if estado in ('Alagoas','Rondônia','Roraima','Santa Catarina','São Paulo','Sergipe','Goiás','Minas Gerais','Pernambuco') else 'a'} {estado}. O atendimento é todo online, pelo WhatsApp, então não precisa marcar reunião."),
-      (f"Quanto custa um site para empresa em {nome}?", "O plano Profissional custa R$ 300 e o Completo, R$ 450, pagos uma vez só. Não tem mensalidade, e os 4 primeiros meses de ajustes são grátis."),
+      (f"Quanto custa um site para empresa em {nome}?", "Os planos custam R$ 250 (Essencial), R$ 300 (Profissional) e R$ 450 (Completo), pagos uma vez só. Não tem mensalidade."),
       ("O site coloca meu endereço e o mapa?", f"Sim. O site mostra o endereço do seu negócio em {nome} com o mapa, para o cliente chegar sem se perder, além do botão de ligação e do WhatsApp."),
       FAQ[0], FAQ[2],
     ]
     svc = {"@context":"https://schema.org","@type":"Service","name":f"Criação de site em {nome}","serviceType":"Criação de sites","provider":{"@id":SITE+"/#empresa"},
            "areaServed":{"@type":"City","name":nome,"containedInPlace":{"@type":"State","name":estado}},
-           "offers":[{"@type":"Offer","price":"300","priceCurrency":"BRL","name":"Site Profissional"},{"@type":"Offer","price":"450","priceCurrency":"BRL","name":"Site Completo"}]}
+           "offers":[{"@type":"Offer","price":"250","priceCurrency":"BRL","name":"Site Essencial"},{"@type":"Offer","price":"300","priceCurrency":"BRL","name":"Site Profissional"},{"@type":"Offer","price":"450","priceCurrency":"BRL","name":"Site Completo"}]}
     bc = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Zunmo","item":SITE+"/"},{"@type":"ListItem","position":2,"name":f"Criação de site em {nome}","item":f"{SITE}/criacao-de-site/{slug}"}]}
     s = head(title, desc, f"/criacao-de-site/{slug}", [ORG, svc, bc, faq_ld(faq_c)])
     s += header()
@@ -355,7 +363,7 @@ def cidade(c, i):
 <nav class="bc" aria-label="Você está em"><a href="/">Zunmo</a> › Criação de site em {e(nome)}</nav>
 <span class="tag"><i></i>Atendemos {e(nome)} · {uf}</span>
 <h1>Criação de site em {e(nome)} para quem quer <span class="grad">mais clientes no WhatsApp.</span></h1>
-<p class="lead">Sites simples e rápidos para pequenos negócios de {e(nome)}, com seu endereço no mapa, suas avaliações do Google e o botão do WhatsApp sempre à vista. Prévia grátis e a partir de <b style="color:#fff">R$ 300</b>.</p>
+<p class="lead">Sites simples e rápidos para pequenos negócios de {e(nome)}, com seu endereço no mapa, suas avaliações do Google e o botão do WhatsApp sempre à vista. Prévia grátis e a partir de <b style="color:#fff">R$ 250</b>.</p>
 <div class="ctas"><a class="btn btn-p" href="#previa">Quero minha prévia grátis {ic("arrow")}</a><a class="btn btn-o" href="#" data-wa="{e(wa_msg)}">{ic("wa")} Falar no WhatsApp</a></div>
 <div class="mini"><span>{ic("check")}Atendimento online</span><span>{ic("check")}Sem mensalidade</span><span>{ic("check")}Pronto em até 7 dias</span></div>
 </div>
@@ -408,7 +416,7 @@ def cidade(c, i):
 <section class="sec dark" id="previa"><div class="c form-w">
 <div><p class="kick">Prévia grátis</p><h2>Peça a prévia do site do seu negócio em {e(nome)}.</h2>
 <p class="sub" style="margin-bottom:24px">A gente te chama no WhatsApp com o link pronto.</p>
-<ul><li>{ic("check")}Prévia em até 24 horas úteis</li><li>{ic("check")}Só paga se gostar</li><li>{ic("check")}A partir de R$ 300, sem mensalidade</li></ul></div>
+<ul><li>{ic("check")}Prévia em até 24 horas úteis</li><li>{ic("check")}Só paga se gostar</li><li>{ic("check")}A partir de R$ 250, sem mensalidade</li></ul></div>
 {form(nome)}
 </div></section>
 

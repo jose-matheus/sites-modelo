@@ -219,3 +219,9 @@ form.lead.feito .ok{display:block}form.lead.feito .cx{display:none}
 .win .wbtn svg{width:18px;height:18px}
 .badge,.bubble{z-index:2}
 .win{position:relative;z-index:1}
+/* 3 planos */
+.planos{grid-template-columns:repeat(3,1fr);max-width:1080px}
+.plano .pd{color:#AEB7C9;font-size:15px}
+.plano .pr{font-size:42px}
+.obs{max-width:1080px}
+@media (max-width:980px){.planos{grid-template-columns:1fr;max-width:480px}.plano.top{order:-1}}
