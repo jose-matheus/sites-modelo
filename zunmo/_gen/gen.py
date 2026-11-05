@@ -437,7 +437,7 @@ def main():
     urls = [(SITE + "/", "1.0")] + [(f"{SITE}/criacao-de-site/{c[0]}", "0.8") for c in CAP]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc><lastmod>{HOJE}</lastmod><priority>{p}</priority></url>\n" for u, p in urls) + "</urlset>\n"
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(sm)
-    open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n")
+    open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /fila\n\nSitemap: {SITE}/sitemap.xml\n")
     print("ok", len(CAP) + 1, "páginas, site =", SITE)
 
 main()
