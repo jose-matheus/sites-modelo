@@ -1,1 +1,7 @@
-{"cleanUrls": true}
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/zunmo", "destination": "https://zunmo.com.br/", "permanent": true },
+    { "source": "/zunmo/:path*", "destination": "https://zunmo.com.br/:path*", "permanent": true }
+  ]
+}
