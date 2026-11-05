@@ -17,12 +17,15 @@ function iguais(a, b) {
 }
 
 export default function middleware(request) {
-  const user = process.env.FILA_USER, pass = process.env.FILA_PASS;
+  const user = (process.env.FILA_USER || "").trim(), pass = (process.env.FILA_PASS || "").trim();
   if (!user || !pass) return negar();
   const h = request.headers.get("authorization") || "";
   if (!h.startsWith("Basic ")) return negar();
   let dec = "";
-  try { dec = atob(h.slice(6)); } catch (e) { return negar(); }
+  try {
+    const bin = atob(h.slice(6).trim());
+    dec = new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))); // aceita acentos na senha
+  } catch (e) { return negar(); }
   const i = dec.indexOf(":");
   if (i < 0) return negar();
   if (iguais(dec.slice(0, i), user) && iguais(dec.slice(i + 1), pass)) return; // segue para a página
