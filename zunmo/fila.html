@@ -201,7 +201,7 @@ function renderFu(){
 }
 function relatorio(){
   var hoje=[],tudo={};
-  Object.keys(st.leads).forEach(function(id){var x=st.leads[id];if(x.st==="pulado")return;tudo[x.st]=(tudo[x.st]||0)+1;if(dia(x.t)===HOJE&&!x.seed)hoje.push(id+" | "+STATUS[x.st]+" | "+(ALL[id]?ALL[id].n:""))});
+  Object.keys(st.leads).forEach(function(id){var x=st.leads[id];if(x.st==="pulado")return;tudo[x.st]=(tudo[x.st]||0)+1;if(dia(x.t)===HOJE&&!x.seed&&!x.srv)hoje.push(id+" | "+STATUS[x.st]+" | "+(ALL[id]?ALL[id].n:""))});
   return {hoje:hoje,tudo:tudo};
 }
 function renderRel(){
@@ -218,9 +218,28 @@ function renderRel(){
   s+='<small>Com a chave salva, cada clique em "Enviei", "Sem WhatsApp", "Follow-up", "Respondeu" ou "Sem interesse" muda o status do card no ClickUp na hora, no computador ou no celular. O progresso da fila fica salvo neste navegador: use sempre o mesmo aparelho.</small></div>';
   el.innerHTML=s;
   document.getElementById("copiar").onclick=function(){var t=document.getElementById("txt");t.select();try{navigator.clipboard.writeText(t.value).then(function(){toast("Copiado")},function(){document.execCommand("copy");toast("Copiado")})}catch(e){document.execCommand("copy");toast("Copiado")}};
-  document.getElementById("salvar").onclick=function(){st.chave=document.getElementById("chave").value.trim();save();toast(st.chave?"Chave salva":"Chave removida")};
+  document.getElementById("salvar").onclick=function(){st.chave=document.getElementById("chave").value.trim();save();toast(st.chave?"Chave salva":"Chave removida");puxarClickUp()};
   var rb=document.getElementById("reenv");if(rb)rb.onclick=reenviar;
   document.getElementById("testar").onclick=function(){var c=document.getElementById("chave").value.trim();if(!c){toast("Cole a chave primeiro");return}fetch("/api/fila",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({acao:"teste",chave:c})}).then(function(r){return r.json()}).then(function(j){toast(j.ok?"Tudo certo: conectado ao ClickUp":"Erro: "+(j.erro||"desconhecido"))},function(){toast("Não consegui falar com o servidor")})};
+}
+
+// puxa do ClickUp o status dos cards que já foram trabalhados fora da fila
+var MAP_SRV={"1ª enviada":"enviada","follow-up enviado":"followup","respondeu":"respondeu","prévia enviada":"respondeu","negociando":"respondeu","fechou":"respondeu","sem whatsapp":"sem_whatsapp","sem interesse":"sem_interesse"};
+function puxarClickUp(){
+  if(!st.chave)return;
+  sync(null,"estado").then(function(j){
+    if(!j||!j.ok||!j.cards)return;
+    var mud=0;
+    j.cards.forEach(function(c){
+      var id=c[0],acao=MAP_SRV[c[1]];if(!acao||!ALL[id])return;
+      var x=st.leads[id];
+      if(x&&x.st===acao)return;
+      if(x&&x.st!=="pulado"&&x.t>(c[3]||0))return; // a fila tem uma ação mais recente
+      var t=acao==="enviada"&&c[2]?c[2]-FU_DIAS*864e5:(c[3]||Date.now());
+      st.leads[id]={st:acao,t:t,srv:1,seed:x&&x.seed};mud++;
+    });
+    if(mud){save();render();toast(mud+" lead(s) atualizados pelo ClickUp")}
+  });
 }
 var aba="novos";
 function render(){
@@ -232,7 +251,7 @@ function render(){
   if(aba==="novos")renderNovos();else if(aba==="fu")renderFu();else renderRel();
 }
 document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){aba=b.getAttribute("data-tab");document.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x===b)});["novos","fu","rel"].forEach(function(id){document.getElementById(id).classList.toggle("hidden",id!==aba)});render()}});
-render();
+render();puxarClickUp();
 </script>
 </body>
 </html>

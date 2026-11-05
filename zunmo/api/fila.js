@@ -22,6 +22,22 @@ module.exports = async function handler(req, res) {
 
   const auth = { "Authorization": process.env.CLICKUP_TOKEN, "Content-Type": "application/json" };
 
+  if (b.acao === "estado") {
+    // devolve os cards que já saíram de "a contatar", para a fila não repetir abordagem
+    const out = [];
+    for (let page = 0; page < 10; page++) {
+      const r = await fetch("https://api.clickup.com/api/v2/list/" + LIST_ID + "/task?include_closed=true&subtasks=false&page=" + page, { headers: auth }).catch(() => null);
+      if (!r || !r.ok) return res.status(200).json({ ok: false, erro: "ClickUp " + (r ? r.status : "rede") });
+      const j = await r.json();
+      for (const tk of j.tasks || []) {
+        const s = ((tk.status && tk.status.status) || "").toLowerCase();
+        if (s && s !== "a contatar") out.push([tk.id, s, tk.due_date ? Number(tk.due_date) : null, Number(tk.date_updated) || null]);
+      }
+      if (j.last_page || !(j.tasks || []).length) break;
+    }
+    return res.status(200).json({ ok: true, cards: out });
+  }
+
   if (b.acao === "teste") {
     const r = await fetch("https://api.clickup.com/api/v2/list/" + LIST_ID, { headers: auth }).catch(() => null);
     return res.status(200).json(r && r.ok ? { ok: true } : { ok: false, erro: "token do ClickUp recusado" });
