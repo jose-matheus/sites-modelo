@@ -54,3 +54,20 @@
       .then(function(){ clearTimeout(t); fim(); });
   });
 })();
+
+// produto inclinado que endireita ao rolar
+(function(){
+  var st = document.getElementById("stage");
+  if (!st || !window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var pend = false;
+  function upd(){
+    pend = false;
+    var r = st.getBoundingClientRect(), vh = window.innerHeight || 800;
+    var p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.85)));
+    var e = 1 - Math.pow(1 - p, 3);
+    st.style.transform = "rotateX(" + (18 * (1 - e)).toFixed(2) + "deg) scale(" + (0.94 + 0.06 * e).toFixed(3) + ")";
+  }
+  window.addEventListener("scroll", function(){ if (!pend) { pend = true; requestAnimationFrame(upd); } }, { passive: true });
+  window.addEventListener("resize", upd);
+  upd();
+})();
